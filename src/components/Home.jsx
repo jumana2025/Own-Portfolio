@@ -10,13 +10,13 @@ export default function Home() {
   const [downloading, setDownloading] = useState(false);
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#07090c] px-6 py-32 text-white sm:px-12 lg:px-20">
+    <section id="home" className="home-hero relative flex min-h-screen items-center overflow-hidden bg-[#07090c] px-6 py-32 text-white sm:px-12 lg:px-20">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,rgba(47,143,255,.16),transparent_32%)]" />
 
       <div className="max-w-5xl">
 
 
-        <h1 className="font-['Syne'] text-[clamp(2.75rem,8vw,7rem)] font-bold leading-[0.9] tracking-[-0.035em]">
+        <h1 className="hero-enter-title font-['Syne'] text-[clamp(2.75rem,8vw,7rem)] font-bold leading-[0.9] tracking-[-0.035em]">
           Building Digital
           <br />
           Experiences That
@@ -24,11 +24,11 @@ export default function Home() {
           <span className="text-blue-500">Inspire.</span>
         </h1>
 
-        <p className="mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+        <p className="hero-enter-copy mt-8 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
           I&apos;m Jumana P, a Full Stack Developer creating responsive, user-friendly web applications with React and modern technologies.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="hero-enter-actions mt-8 flex flex-wrap items-center gap-4">
           {buttons.map(({ label, href, icon: Icon, style }) => (
             <a
               key={label}
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </div>
 
-      <a className="absolute bottom-8 right-8 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-blue-300" href="#about">
+      <a className="hero-enter-cue absolute bottom-8 right-8 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-blue-300" href="#about">
         Scroll to explore <ArrowUpRight size={14} />
       </a>
     </section>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 
 const projects = [
@@ -51,7 +51,7 @@ export default function Projects() {
 
             <div className="project-grid">
                 {projects.map((project, index) => (
-                    <motion.button key={project.title} type="button" className={`project-card project-card-${index + 1}`} onClick={() => setSelectedProject(project)} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: index * 0.08 }}>
+                    <Motion.button key={project.title} type="button" className={`project-card project-card-${index + 1}`} onClick={() => setSelectedProject(project)} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} whileTap={{ scale: 0.985 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55, delay: index * 0.08 }}>
                         <div className="project-card-image">
                             <img src={project.image} alt={`${project.title} project preview`} loading="eager" decoding="async" />
                             <span className="project-number">{project.number}</span>
@@ -63,14 +63,14 @@ export default function Projects() {
                             <span>{project.year}</span>
                         </div>
                         <p className="project-card-description">{project.description}</p>
-                    </motion.button>
+                    </Motion.button>
                 ))}
             </div>
 
             <AnimatePresence>
                 {selectedProject && (
-                    <motion.div className="project-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
-                        <motion.div className="project-modal" initial={{ opacity: 0, y: 28, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: .98 }} onClick={(event) => event.stopPropagation()}>
+                    <Motion.div className="project-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
+                        <Motion.div className="project-modal" initial={{ opacity: 0, y: 28, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: .98 }} onClick={(event) => event.stopPropagation()}>
                             <button type="button" className="project-modal-close" aria-label="Close project" onClick={() => setSelectedProject(null)}><X size={17} /></button>
                             <p className="section-kicker">Project {selectedProject.number} {selectedProject.status && `· ${selectedProject.status}`}</p>
                             <h2>{selectedProject.title}<span>.</span></h2>
@@ -84,8 +84,8 @@ export default function Projects() {
                                 )}
                                 <button type="button" className="project-modal-dismiss" onClick={() => setSelectedProject(null)}>Close project</button>
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </Motion.div>
+                    </Motion.div>
                 )}
             </AnimatePresence>
         </section>
